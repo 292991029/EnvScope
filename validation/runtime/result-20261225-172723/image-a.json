@@ -1,0 +1,788 @@
+{
+  "ok": true,
+  "warning": "",
+  "modules": [
+    {
+      "name": "ntdll.dll",
+      "path": null
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "path": null
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "path": null
+    },
+    {
+      "name": "ucrtbase.dll",
+      "path": null
+    },
+    {
+      "name": "VCRUNTIME140.dll",
+      "path": "VCRUNTIME140.dll"
+    },
+    {
+      "name": "python312.dll",
+      "path": "python312.dll"
+    },
+    {
+      "name": "WS2_32.dll",
+      "path": null
+    },
+    {
+      "name": "RPCRT4.dll",
+      "path": null
+    },
+    {
+      "name": "ADVAPI32.dll",
+      "path": null
+    },
+    {
+      "name": "msvcrt.dll",
+      "path": null
+    },
+    {
+      "name": "sechost.dll",
+      "path": null
+    },
+    {
+      "name": "VERSION.dll",
+      "path": null
+    },
+    {
+      "name": "bcrypt.dll",
+      "path": null
+    },
+    {
+      "name": "bcryptprimitives.dll",
+      "path": null
+    },
+    {
+      "name": "python3.DLL",
+      "path": "python3.DLL"
+    },
+    {
+      "name": "_sqlite3.pyd",
+      "path": "_sqlite3.pyd"
+    },
+    {
+      "name": "sqlite3.dll",
+      "path": "sqlite3.dll"
+    },
+    {
+      "name": "_lzma.pyd",
+      "path": "_lzma.pyd"
+    },
+    {
+      "name": "_multiarray_umath.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/core/_multiarray_umath.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+      "path": "Lib/numpy.libs/libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll"
+    },
+    {
+      "name": "_multiarray_tests.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/core/_multiarray_tests.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_ctypes.pyd",
+      "path": "_ctypes.pyd"
+    },
+    {
+      "name": "ole32.dll",
+      "path": null
+    },
+    {
+      "name": "msvcp_win.dll",
+      "path": null
+    },
+    {
+      "name": "GDI32.dll",
+      "path": null
+    },
+    {
+      "name": "win32u.dll",
+      "path": null
+    },
+    {
+      "name": "libffi-8.dll",
+      "path": "libffi-8.dll"
+    },
+    {
+      "name": "gdi32full.dll",
+      "path": null
+    },
+    {
+      "name": "USER32.dll",
+      "path": null
+    },
+    {
+      "name": "combase.dll",
+      "path": null
+    },
+    {
+      "name": "OLEAUT32.dll",
+      "path": null
+    },
+    {
+      "name": "IMM32.DLL",
+      "path": null
+    },
+    {
+      "name": "_umath_linalg.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_wmi.pyd",
+      "path": "_wmi.pyd"
+    },
+    {
+      "name": "VCRUNTIME140_1.dll",
+      "path": "VCRUNTIME140_1.dll"
+    },
+    {
+      "name": "PROPSYS.dll",
+      "path": null
+    },
+    {
+      "name": "_pocketfft_internal.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/fft/_pocketfft_internal.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "mtrand.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/mtrand.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "bit_generator.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/bit_generator.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_common.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/_common.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_hashlib.pyd",
+      "path": "_hashlib.pyd"
+    },
+    {
+      "name": "libcrypto-3.dll",
+      "path": "libcrypto-3.dll"
+    },
+    {
+      "name": "_bounded_integers.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/_bounded_integers.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_mt19937.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/_mt19937.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_philox.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/_philox.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_pcg64.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/_pcg64.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_sfc64.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/_sfc64.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "_generator.cp312-win_amd64.pyd",
+      "path": "Lib/numpy/random/_generator.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "cv2.pyd",
+      "path": "a/cv2/cv2.pyd"
+    },
+    {
+      "name": "COMDLG32.dll",
+      "path": null
+    },
+    {
+      "name": "shcore.dll",
+      "path": null
+    },
+    {
+      "name": "SHLWAPI.dll",
+      "path": null
+    },
+    {
+      "name": "SHELL32.dll",
+      "path": null
+    },
+    {
+      "name": "WSOCK32.dll",
+      "path": null
+    },
+    {
+      "name": "COMCTL32.dll",
+      "path": null
+    },
+    {
+      "name": "MFPlat.DLL",
+      "path": null
+    },
+    {
+      "name": "MFReadWrite.dll",
+      "path": null
+    },
+    {
+      "name": "dxgi.dll",
+      "path": null
+    },
+    {
+      "name": "d3d11.dll",
+      "path": null
+    },
+    {
+      "name": "MF.dll",
+      "path": null
+    },
+    {
+      "name": "cfgmgr32.dll",
+      "path": null
+    },
+    {
+      "name": "powrprof.dll",
+      "path": null
+    },
+    {
+      "name": "MFCORE.DLL",
+      "path": null
+    },
+    {
+      "name": "RTWorkQ.DLL",
+      "path": null
+    },
+    {
+      "name": "UMPDC.dll",
+      "path": null
+    }
+  ],
+  "rows": [
+    {
+      "name": "bit_generator.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/bit_generator.cp312-win_amd64.pyd · 扫描摘要 d335d1443e32",
+      "now": "Lib/numpy/random/bit_generator.cp312-win_amd64.pyd · 扫描摘要 d335d1443e32",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "cv2.pyd",
+      "before": "a/cv2/cv2.pyd · 扫描摘要 81af891551fe",
+      "now": "a/cv2/cv2.pyd · 扫描摘要 81af891551fe",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "libcrypto-3.dll",
+      "before": "libcrypto-3.dll · 扫描摘要 ccfffddcd3de",
+      "now": "libcrypto-3.dll · 扫描摘要 ccfffddcd3de",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "libffi-8.dll",
+      "before": "libffi-8.dll · 扫描摘要 eff52743773e",
+      "now": "libffi-8.dll · 扫描摘要 eff52743773e",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+      "before": "Lib/numpy.libs/libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll · 扫描摘要 57b87772bf67",
+      "now": "Lib/numpy.libs/libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll · 扫描摘要 57b87772bf67",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "mtrand.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/mtrand.cp312-win_amd64.pyd · 扫描摘要 2df309f3cc66",
+      "now": "Lib/numpy/random/mtrand.cp312-win_amd64.pyd · 扫描摘要 2df309f3cc66",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "python3.DLL",
+      "before": "python3.DLL · 扫描摘要 fb975a606e7f",
+      "now": "python3.DLL · 扫描摘要 fb975a606e7f",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "python312.dll",
+      "before": "python312.dll · 扫描摘要 9a0e3435aaa6",
+      "now": "python312.dll · 扫描摘要 9a0e3435aaa6",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "sqlite3.dll",
+      "before": "sqlite3.dll · 扫描摘要 8daa45684bf6",
+      "now": "sqlite3.dll · 扫描摘要 8daa45684bf6",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "VCRUNTIME140.dll",
+      "before": "VCRUNTIME140.dll · 扫描摘要 052ad6a20d37",
+      "now": "VCRUNTIME140.dll · 扫描摘要 052ad6a20d37",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "VCRUNTIME140_1.dll",
+      "before": "VCRUNTIME140_1.dll · 扫描摘要 6a99bc0128e0",
+      "now": "VCRUNTIME140_1.dll · 扫描摘要 6a99bc0128e0",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_bounded_integers.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/_bounded_integers.cp312-win_amd64.pyd · 扫描摘要 0c19ec0b3129",
+      "now": "Lib/numpy/random/_bounded_integers.cp312-win_amd64.pyd · 扫描摘要 0c19ec0b3129",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_common.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/_common.cp312-win_amd64.pyd · 扫描摘要 774bf3e20e2b",
+      "now": "Lib/numpy/random/_common.cp312-win_amd64.pyd · 扫描摘要 774bf3e20e2b",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_ctypes.pyd",
+      "before": "_ctypes.pyd · 扫描摘要 0e56107a8911",
+      "now": "_ctypes.pyd · 扫描摘要 0e56107a8911",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_generator.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/_generator.cp312-win_amd64.pyd · 扫描摘要 8979528423fa",
+      "now": "Lib/numpy/random/_generator.cp312-win_amd64.pyd · 扫描摘要 8979528423fa",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_hashlib.pyd",
+      "before": "_hashlib.pyd · 扫描摘要 03d233dbace5",
+      "now": "_hashlib.pyd · 扫描摘要 03d233dbace5",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_lzma.pyd",
+      "before": "_lzma.pyd · 扫描摘要 e3deecc1f59a",
+      "now": "_lzma.pyd · 扫描摘要 e3deecc1f59a",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_mt19937.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/_mt19937.cp312-win_amd64.pyd · 扫描摘要 592238b7a62f",
+      "now": "Lib/numpy/random/_mt19937.cp312-win_amd64.pyd · 扫描摘要 592238b7a62f",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_multiarray_tests.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/core/_multiarray_tests.cp312-win_amd64.pyd · 扫描摘要 d9017d99e0b6",
+      "now": "Lib/numpy/core/_multiarray_tests.cp312-win_amd64.pyd · 扫描摘要 d9017d99e0b6",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_multiarray_umath.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/core/_multiarray_umath.cp312-win_amd64.pyd · 扫描摘要 5d4f44389d1b",
+      "now": "Lib/numpy/core/_multiarray_umath.cp312-win_amd64.pyd · 扫描摘要 5d4f44389d1b",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_pcg64.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/_pcg64.cp312-win_amd64.pyd · 扫描摘要 d9a1618ba451",
+      "now": "Lib/numpy/random/_pcg64.cp312-win_amd64.pyd · 扫描摘要 d9a1618ba451",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_philox.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/_philox.cp312-win_amd64.pyd · 扫描摘要 34363add5695",
+      "now": "Lib/numpy/random/_philox.cp312-win_amd64.pyd · 扫描摘要 34363add5695",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_pocketfft_internal.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/fft/_pocketfft_internal.cp312-win_amd64.pyd · 扫描摘要 f0a4df58721c",
+      "now": "Lib/numpy/fft/_pocketfft_internal.cp312-win_amd64.pyd · 扫描摘要 f0a4df58721c",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_sfc64.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/random/_sfc64.cp312-win_amd64.pyd · 扫描摘要 a241dfd9d3ab",
+      "now": "Lib/numpy/random/_sfc64.cp312-win_amd64.pyd · 扫描摘要 a241dfd9d3ab",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_sqlite3.pyd",
+      "before": "_sqlite3.pyd · 扫描摘要 64b51df2805c",
+      "now": "_sqlite3.pyd · 扫描摘要 64b51df2805c",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_umath_linalg.cp312-win_amd64.pyd",
+      "before": "Lib/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd · 扫描摘要 7652e82c6c53",
+      "now": "Lib/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd · 扫描摘要 7652e82c6c53",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_wmi.pyd",
+      "before": "_wmi.pyd · 扫描摘要 a980f1e7a298",
+      "now": "_wmi.pyd · 扫描摘要 a980f1e7a298",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "ADVAPI32.dll",
+      "before": "包外 · ADVAPI32.dll（内容未知）",
+      "now": "包外 · ADVAPI32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "bcrypt.dll",
+      "before": "包外 · bcrypt.dll（内容未知）",
+      "now": "包外 · bcrypt.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "bcryptprimitives.dll",
+      "before": "包外 · bcryptprimitives.dll（内容未知）",
+      "now": "包外 · bcryptprimitives.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "cfgmgr32.dll",
+      "before": "包外 · cfgmgr32.dll（内容未知）",
+      "now": "包外 · cfgmgr32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "combase.dll",
+      "before": "包外 · combase.dll（内容未知）",
+      "now": "包外 · combase.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "COMCTL32.dll",
+      "before": "包外 · COMCTL32.dll（内容未知）",
+      "now": "包外 · COMCTL32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "COMDLG32.dll",
+      "before": "包外 · COMDLG32.dll（内容未知）",
+      "now": "包外 · COMDLG32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "d3d11.dll",
+      "before": "包外 · d3d11.dll（内容未知）",
+      "now": "包外 · d3d11.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "dxgi.dll",
+      "before": "包外 · dxgi.dll（内容未知）",
+      "now": "包外 · dxgi.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "GDI32.dll",
+      "before": "包外 · GDI32.dll（内容未知）",
+      "now": "包外 · GDI32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "gdi32full.dll",
+      "before": "包外 · gdi32full.dll（内容未知）",
+      "now": "包外 · gdi32full.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "IMM32.DLL",
+      "before": "包外 · IMM32.DLL（内容未知）",
+      "now": "包外 · IMM32.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "before": "包外 · KERNEL32.DLL（内容未知）",
+      "now": "包外 · KERNEL32.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "before": "包外 · KERNELBASE.dll（内容未知）",
+      "now": "包外 · KERNELBASE.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "MF.dll",
+      "before": "包外 · MF.dll（内容未知）",
+      "now": "包外 · MF.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "MFCORE.DLL",
+      "before": "包外 · MFCORE.DLL（内容未知）",
+      "now": "包外 · MFCORE.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "MFPlat.DLL",
+      "before": "包外 · MFPlat.DLL（内容未知）",
+      "now": "包外 · MFPlat.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "MFReadWrite.dll",
+      "before": "包外 · MFReadWrite.dll（内容未知）",
+      "now": "包外 · MFReadWrite.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "msvcp_win.dll",
+      "before": "包外 · msvcp_win.dll（内容未知）",
+      "now": "包外 · msvcp_win.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "msvcrt.dll",
+      "before": "包外 · msvcrt.dll（内容未知）",
+      "now": "包外 · msvcrt.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ntdll.dll",
+      "before": "包外 · ntdll.dll（内容未知）",
+      "now": "包外 · ntdll.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ole32.dll",
+      "before": "包外 · ole32.dll（内容未知）",
+      "now": "包外 · ole32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "OLEAUT32.dll",
+      "before": "包外 · OLEAUT32.dll（内容未知）",
+      "now": "包外 · OLEAUT32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "powrprof.dll",
+      "before": "包外 · powrprof.dll（内容未知）",
+      "now": "包外 · powrprof.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "PROPSYS.dll",
+      "before": "包外 · PROPSYS.dll（内容未知）",
+      "now": "包外 · PROPSYS.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "RPCRT4.dll",
+      "before": "包外 · RPCRT4.dll（内容未知）",
+      "now": "包外 · RPCRT4.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "RTWorkQ.DLL",
+      "before": "包外 · RTWorkQ.DLL（内容未知）",
+      "now": "包外 · RTWorkQ.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "sechost.dll",
+      "before": "包外 · sechost.dll（内容未知）",
+      "now": "包外 · sechost.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "shcore.dll",
+      "before": "包外 · shcore.dll（内容未知）",
+      "now": "包外 · shcore.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "SHELL32.dll",
+      "before": "包外 · SHELL32.dll（内容未知）",
+      "now": "包外 · SHELL32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "SHLWAPI.dll",
+      "before": "包外 · SHLWAPI.dll（内容未知）",
+      "now": "包外 · SHLWAPI.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ucrtbase.dll",
+      "before": "包外 · ucrtbase.dll（内容未知）",
+      "now": "包外 · ucrtbase.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "UMPDC.dll",
+      "before": "包外 · UMPDC.dll（内容未知）",
+      "now": "包外 · UMPDC.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "USER32.dll",
+      "before": "包外 · USER32.dll（内容未知）",
+      "now": "包外 · USER32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "VERSION.dll",
+      "before": "包外 · VERSION.dll（内容未知）",
+      "now": "包外 · VERSION.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "win32u.dll",
+      "before": "包外 · win32u.dll（内容未知）",
+      "now": "包外 · win32u.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "WS2_32.dll",
+      "before": "包外 · WS2_32.dll（内容未知）",
+      "now": "包外 · WS2_32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "WSOCK32.dll",
+      "before": "包外 · WSOCK32.dll（内容未知）",
+      "now": "包外 · WSOCK32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    }
+  ]
+}

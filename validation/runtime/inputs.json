@@ -1,0 +1,12 @@
+{
+  "sqlite_vec-0.1.5-py3-none-win_amd64.whl": "7ef48d621b00a5f24c72a6385df41fb57d573921990d4c9f9e9bcc37969021d6",
+  "sqlite_vec-0.1.6-py3-none-win_amd64.whl": "c65bcfd90fa2f41f9000052bcb8bb75d38240b2dae49225389eca6c3136d3f0c",
+  "python-3.12.10-embed-amd64.zip": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
+  "numpy-1.26.4-cp312-cp312-win_amd64.whl": "08beddf13648eb95f8d867350f6a018a4be2e5ad54c8d8caed89ebca558b2818",
+  "sqlite3.exe": "0314a7f2c976e3bc48cdae98dac230229a736ea374feee1ea84f989da44c9e9e",
+  "libreadline8.dll": "5279a6c2053327fa48b2f77cd14e79ae31547482964b9e5c1f44e1e0fbf1afe8",
+  "libtermcap-0.dll": "2d385ceed73c784e797a7d54fe18a059fcf7479cb3ee2e5b124e227ddb897130",
+  "zlib1.dll": "1dc85208162ee57fe97e892bb5160fe9588903992995f90adc3a3a358dac6fc6",
+  "opencv_python-4.10.0.82-cp37-abi3-win_amd64.whl": "2e3c2557b176f1e528417520a52c0600a92c1bb1c359f3df8e6411ab4293f065",
+  "opencv_contrib_python-4.10.0.82-cp37-abi3-win_amd64.whl": "4a3f5cc748868b4d9f59a5c8b228dc5e64bf20f3cb8ad6c46212057588cd3ce9"
+}

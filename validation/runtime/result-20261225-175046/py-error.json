@@ -1,0 +1,212 @@
+{
+  "ok": true,
+  "warning": "",
+  "modules": [
+    {
+      "name": "ntdll.dll",
+      "path": null
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "path": null
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "path": null
+    },
+    {
+      "name": "ucrtbase.dll",
+      "path": null
+    },
+    {
+      "name": "VCRUNTIME140.dll",
+      "path": "VCRUNTIME140.dll"
+    },
+    {
+      "name": "python312.dll",
+      "path": "python312.dll"
+    },
+    {
+      "name": "WS2_32.dll",
+      "path": null
+    },
+    {
+      "name": "RPCRT4.dll",
+      "path": null
+    },
+    {
+      "name": "ADVAPI32.dll",
+      "path": null
+    },
+    {
+      "name": "msvcrt.dll",
+      "path": null
+    },
+    {
+      "name": "VERSION.dll",
+      "path": null
+    },
+    {
+      "name": "sechost.dll",
+      "path": null
+    },
+    {
+      "name": "bcrypt.dll",
+      "path": null
+    },
+    {
+      "name": "bcryptprimitives.dll",
+      "path": null
+    },
+    {
+      "name": "python3.DLL",
+      "path": "python3.DLL"
+    },
+    {
+      "name": "_sqlite3.pyd",
+      "path": "_sqlite3.pyd"
+    },
+    {
+      "name": "sqlite3.dll",
+      "path": "sqlite3.dll"
+    }
+  ],
+  "rows": [
+    {
+      "name": "python3.DLL",
+      "before": "python3.DLL · 扫描摘要 fb975a606e7f",
+      "now": "python3.DLL · 扫描摘要 fb975a606e7f",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "python312.dll",
+      "before": "python312.dll · 扫描摘要 9a0e3435aaa6",
+      "now": "python312.dll · 扫描摘要 9a0e3435aaa6",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "sqlite3.dll",
+      "before": "sqlite3.dll · 扫描摘要 8daa45684bf6",
+      "now": "sqlite3.dll · 扫描摘要 8daa45684bf6",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "VCRUNTIME140.dll",
+      "before": "VCRUNTIME140.dll · 扫描摘要 052ad6a20d37",
+      "now": "VCRUNTIME140.dll · 扫描摘要 052ad6a20d37",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_sqlite3.pyd",
+      "before": "_sqlite3.pyd · 扫描摘要 64b51df2805c",
+      "now": "_sqlite3.pyd · 扫描摘要 64b51df2805c",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "ADVAPI32.dll",
+      "before": "包外 · ADVAPI32.dll（内容未知）",
+      "now": "包外 · ADVAPI32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "bcrypt.dll",
+      "before": "包外 · bcrypt.dll（内容未知）",
+      "now": "包外 · bcrypt.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "bcryptprimitives.dll",
+      "before": "包外 · bcryptprimitives.dll（内容未知）",
+      "now": "包外 · bcryptprimitives.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "before": "包外 · KERNEL32.DLL（内容未知）",
+      "now": "包外 · KERNEL32.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "before": "包外 · KERNELBASE.dll（内容未知）",
+      "now": "包外 · KERNELBASE.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "msvcrt.dll",
+      "before": "包外 · msvcrt.dll（内容未知）",
+      "now": "包外 · msvcrt.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ntdll.dll",
+      "before": "包外 · ntdll.dll（内容未知）",
+      "now": "包外 · ntdll.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "RPCRT4.dll",
+      "before": "包外 · RPCRT4.dll（内容未知）",
+      "now": "包外 · RPCRT4.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "sechost.dll",
+      "before": "包外 · sechost.dll（内容未知）",
+      "now": "包外 · sechost.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ucrtbase.dll",
+      "before": "包外 · ucrtbase.dll（内容未知）",
+      "now": "包外 · ucrtbase.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "VERSION.dll",
+      "before": "包外 · VERSION.dll（内容未知）",
+      "now": "包外 · VERSION.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "WS2_32.dll",
+      "before": "包外 · WS2_32.dll（内容未知）",
+      "now": "包外 · WS2_32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    }
+  ]
+}
