@@ -73,7 +73,11 @@ class Probe {
                     }
                     self.Refresh();
                     Emit(new{modules=modules.Length,durations,before,after=self.HandleCount,peak=self.PeakWorkingSet64});
-                } else Emit(new{ok=Get(view,"Complete"),warning=Get(view,"Warning"),modules,rows});
+                } else {
+                    var formatter=exe.GetType("EnvScope.RuntimeBrief");
+                    var brief=baseline==null||formatter==null?null:Call(formatter,"Create",null,view,baseline,true);
+                    Emit(new{ok=Get(view,"Complete"),warning=Get(view,"Warning"),modules,rows,brief});
+                }
             } catch(TargetInvocationException e) {Emit(new{error=e.InnerException.Message});}
         }
     }

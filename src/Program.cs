@@ -11,8 +11,8 @@ using System.Windows.Media;
 [assembly:AssemblyDescription("本地软件状态检查与历史对照")]
 [assembly:AssemblyProduct("EnvScope")]
 [assembly:AssemblyVersion("0.3.0.0")]
-[assembly:AssemblyFileVersion("0.3.0.2")]
-[assembly:AssemblyInformationalVersion("0.3.0-P2-preview")]
+[assembly:AssemblyFileVersion("0.3.0.4")]
+[assembly:AssemblyInformationalVersion("0.3.0-P3-preview.2")]
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8",FrameworkDisplayName=".NET Framework 4.8")]
 namespace EnvScope
 {

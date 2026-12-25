@@ -86,10 +86,11 @@ namespace EnvScope
         static bool Matches(string text,string query) {
             return !String.IsNullOrEmpty(text) && text.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0;
         }
-        static void CopyText(string text) {
+        Action<string> writeClipboard=value=>Clipboard.SetDataObject(value,true);
+        void CopyText(string text) {
             for(int attempt=0;;attempt++) {
                 try {
-                    Clipboard.SetDataObject(text,true);
+                    writeClipboard(text);
                     return;
                 } catch(System.Runtime.InteropServices.ExternalException) {
                     if(attempt>=4) throw new InvalidOperationException("剪贴板暂时被其他程序占用，请稍后再试。");

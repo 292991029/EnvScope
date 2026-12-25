@@ -9,6 +9,10 @@ using System.Security.Cryptography;
 
 namespace EnvScope
 {
+    internal sealed partial class Vault {
+        internal Action AfterFlush;
+        partial void RuntimeFlushed() { if(AfterFlush!=null)AfterFlush(); }
+    }
     internal static partial class Tests
     {
         static void RuntimeHistory() {
@@ -37,6 +41,22 @@ namespace EnvScope
             foreach(string phrase in new[]{"OUTPUT_SUCCESS","offsite.pyd","tool.dll","private"}) {
                 Is(!Encoding.ASCII.GetString(cipher).Contains(phrase)&&!Encoding.Unicode.GetString(cipher).Contains(phrase),"no plaintext attachment");
             }
+            string main=v.RecordPath(a.Id);
+            string journal=Path.ChangeExtension(main,".esv");
+            File.WriteAllText(journal,"placeholder");
+            foreach(var part in new[]{main,journal,fileA}) {
+                using(File.Open(part,FileMode.Open,FileAccess.Read,FileShare.Read)) {
+                    Reject(()=>v.Forget(a),"busy member blocks removal");
+                    Is(File.Exists(main)&&File.Exists(journal)&&File.Exists(fileA),"no partial deletion while busy "+Path.GetExtension(part));
+                }
+                var attr=File.GetAttributes(part);
+                try {
+                    File.SetAttributes(part,attr|FileAttributes.ReadOnly);
+                    Reject(()=>v.Forget(a),"readonly member blocks removal");
+                    Is(File.Exists(main)&&File.Exists(journal)&&File.Exists(fileA),"no partial readonly deletion");
+                } finally {File.SetAttributes(part,attr);}
+            }
+            Is(v.Open(a.Id).Runtime.Stage==view.Stage,"busy deletion leaves readable baseline");
             var old=File.ReadAllBytes(v.RecordPath(a.Id));
             using(var locked=File.Open(fileA,FileMode.Open,FileAccess.Read,FileShare.None)) {
                 Reject(()=>v.Forget(a),"locked attachment prevents deletion");
@@ -54,6 +74,9 @@ namespace EnvScope
             byte[] entropy=Encoding.UTF8.GetBytes("EnvScope/v1/"+a.Id+"/LoadView");
             byte[] raw=ProtectedData.Unprotect(cipher,entropy,DataProtectionScope.CurrentUser);
             Is(!Encoding.UTF8.GetString(raw).Contains(root)&&!Encoding.UTF8.GetString(raw).Contains("private"),"body excludes roots");
+            foreach(byte[] malformed in new[]{raw.Concat(new byte[]{42}).ToArray(),raw.Take(raw.Length-1).ToArray()}) {
+                File.WriteAllBytes(fileA,ProtectedData.Protect(malformed,entropy,DataProtectionScope.CurrentUser));checkFallback();
+            }
             raw[0]=99;
             File.WriteAllBytes(fileA,ProtectedData.Protect(raw,entropy,DataProtectionScope.CurrentUser));checkFallback();
             File.Delete(fileA);checkFallback();
@@ -70,6 +93,13 @@ namespace EnvScope
             view.Warning="";
             external.Name=@"C:\private\a.dll";Reject(()=>v.SaveWithRuntime(fresh(),"bad",view,off),"full external path");
             external.Name="offsite.pyd";
+            var before=Directory.GetFiles(v.Home).OrderBy(x=>x).ToArray();
+            using(var cancel=new CancellationTokenSource()) {
+                v.AfterFlush=cancel.Cancel;
+                try {Reject(()=>v.SaveWithRuntime(fresh(),"late cancel",view,cancel.Token),"cancel after attachment");}
+                finally {v.AfterFlush=null;}
+                Is(cancel.IsCancellationRequested&&Directory.GetFiles(v.Home).OrderBy(x=>x).SequenceEqual(before),"late cancel leaves no temporary file or orphan");
+            }
             var snapshot=fresh();
             Reject(()=>v.SaveWithRuntime(snapshot,"cancel",view,new CancellationToken(true)),"cancel before commit");
             Put(root,"lib/tool.dll","changed");Reject(()=>v.SaveWithRuntime(fresh(),"stale",view,off),"rescan mismatch");
@@ -107,6 +137,15 @@ namespace EnvScope
                 ui.Load(root,null,first.Id,"");Wait();
                 Click("OpenRuntime");
                 Is(ui.N<TextBlock>("PinnedLoad").Text.Contains("导出完成"),"saved baseline restored");
+                Click("CloseRuntime");
+                var entry=ui.N<ComboBox>("EntryPoint");
+                var priorEntry=entry.SelectedIndex;
+                entry.SelectedIndex=0;
+                Click("OpenRuntime");
+                Is(ui.N<ListBox>("LoadRows").Items.Count==0&&ui.N<TextBlock>("LoadMessage").Text.Contains("入口不同"),"history isolated on entry change");
+                Click("CloseRuntime");entry.SelectedIndex=priorEntry;Click("OpenRuntime");
+                Click("UseHistoryLoad");
+                Is(ui.N<TextBlock>("PinnedLoad").Text.Contains("导出完成"),"explicit history restore after entry switch");
                 Click("ClearRuntime");Click("Accept");
                 Is(ui.N<ListBox>("LoadRows").Items.Count==0&&File.Exists(v.RuntimePath(first.Id)),"clear memory only");
                 Click("UseHistoryLoad");Click("CloseRuntime");
@@ -123,12 +162,15 @@ namespace EnvScope
                 ui.N<TextBox>("LoadStage").Text="导出完成";Click("CaptureLoad");
                 Is(ui.N<CheckBox>("ConfirmTask").Visibility==Visibility.Visible&&ui.N<CheckBox>("ConfirmTask").IsChecked==false,"reload still requires confirmation");
                 ui.N<CheckBox>("ConfirmTask").IsChecked=true;Render("runtime-reopen");
-                Click("CloseRuntime");Click("Share");
+                Click("PreviewBrief");
+                Is(!ui.N<TextBox>("DialogPath").Text.Contains("导出完成"),"history brief stage omitted");
+                Click("Back");Click("CloseRuntime");Click("Share");
                 Is(!ui.N<TextBox>("DialogPath").Text.Contains("导出完成"),"saved stage never shared");
                 Click("Back");Click("Manage");
                 ui.N<ComboBox>("RecordChoice").SelectedIndex=v.List().FindIndex(x=>x.Id==first.Id);
                 Click("Accept");Click("Accept");
                 Is(!File.Exists(v.RuntimePath(first.Id))&&ui.N<ListBox>("LoadRows").Items.Count==0&&v.List().Count==1,"UI delete drops active comparison");
+                Is(ui.N<Button>("PreviewBrief").Visibility==Visibility.Collapsed,"deletion clears report availability");
                 Click("HomeButton");
             } finally {
                 ui=previous;

@@ -622,6 +622,7 @@
       <DockPanel>
         <Button x:Name="CloseRuntime" Style="{StaticResource Quiet}" Content="‹  启动与依赖" Padding="0,4,16,4" ToolTip="返回静态检查 (Esc)"/>
         <Button DockPanel.Dock="Right" x:Name="ClearRuntime" Style="{StaticResource Quiet}" Content="清空运行记录" Padding="8,4"/>
+        <Button DockPanel.Dock="Right" x:Name="PreviewBrief" Style="{StaticResource Quiet}" Content="预览脱敏诊断单" Padding="8,4" ToolTip="两次完整观察并确认可比后可用。统计所有组件，忽略筛选。"/>
         <TextBlock FontSize="20" FontWeight="Bold" Text="实际加载"/>
       </DockPanel>
       <TextBlock Grid.Row="1" x:Name="RuntimeRoot" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" Margin="0,2,0,11"/>

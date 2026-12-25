@@ -1,0 +1,225 @@
+{
+  "ok": true,
+  "warning": "",
+  "modules": [
+    {
+      "name": "ntdll.dll",
+      "path": null
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "path": null
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "path": null
+    },
+    {
+      "name": "ucrtbase.dll",
+      "path": null
+    },
+    {
+      "name": "VCRUNTIME140.dll",
+      "path": "VCRUNTIME140.dll"
+    },
+    {
+      "name": "python312.dll",
+      "path": "python312.dll"
+    },
+    {
+      "name": "WS2_32.dll",
+      "path": null
+    },
+    {
+      "name": "RPCRT4.dll",
+      "path": null
+    },
+    {
+      "name": "VERSION.dll",
+      "path": null
+    },
+    {
+      "name": "ADVAPI32.dll",
+      "path": null
+    },
+    {
+      "name": "msvcrt.dll",
+      "path": null
+    },
+    {
+      "name": "sechost.dll",
+      "path": null
+    },
+    {
+      "name": "bcrypt.dll",
+      "path": null
+    },
+    {
+      "name": "bcryptprimitives.dll",
+      "path": null
+    },
+    {
+      "name": "python3.DLL",
+      "path": "python3.DLL"
+    },
+    {
+      "name": "_sqlite3.pyd",
+      "path": "_sqlite3.pyd"
+    },
+    {
+      "name": "sqlite3.dll",
+      "path": "sqlite3.dll"
+    },
+    {
+      "name": "_lzma.pyd",
+      "path": "_lzma.pyd"
+    }
+  ],
+  "rows": [
+    {
+      "name": "_lzma.pyd",
+      "before": "—",
+      "now": "_lzma.pyd · 扫描摘要 e3deecc1f59a",
+      "note": "仅本次观察到",
+      "moved": false,
+      "rank": 2
+    },
+    {
+      "name": "python3.DLL",
+      "before": "python3.DLL · 扫描摘要 fb975a606e7f",
+      "now": "python3.DLL · 扫描摘要 fb975a606e7f",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "python312.dll",
+      "before": "python312.dll · 扫描摘要 9a0e3435aaa6",
+      "now": "python312.dll · 扫描摘要 9a0e3435aaa6",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "sqlite3.dll",
+      "before": "sqlite3.dll · 扫描摘要 8daa45684bf6",
+      "now": "sqlite3.dll · 扫描摘要 8daa45684bf6",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "VCRUNTIME140.dll",
+      "before": "VCRUNTIME140.dll · 扫描摘要 052ad6a20d37",
+      "now": "VCRUNTIME140.dll · 扫描摘要 052ad6a20d37",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "_sqlite3.pyd",
+      "before": "_sqlite3.pyd · 扫描摘要 64b51df2805c",
+      "now": "_sqlite3.pyd · 扫描摘要 64b51df2805c",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "ADVAPI32.dll",
+      "before": "包外 · ADVAPI32.dll（内容未知）",
+      "now": "包外 · ADVAPI32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "bcrypt.dll",
+      "before": "包外 · bcrypt.dll（内容未知）",
+      "now": "包外 · bcrypt.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "bcryptprimitives.dll",
+      "before": "包外 · bcryptprimitives.dll（内容未知）",
+      "now": "包外 · bcryptprimitives.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "before": "包外 · KERNEL32.DLL（内容未知）",
+      "now": "包外 · KERNEL32.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "before": "包外 · KERNELBASE.dll（内容未知）",
+      "now": "包外 · KERNELBASE.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "msvcrt.dll",
+      "before": "包外 · msvcrt.dll（内容未知）",
+      "now": "包外 · msvcrt.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ntdll.dll",
+      "before": "包外 · ntdll.dll（内容未知）",
+      "now": "包外 · ntdll.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "RPCRT4.dll",
+      "before": "包外 · RPCRT4.dll（内容未知）",
+      "now": "包外 · RPCRT4.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "sechost.dll",
+      "before": "包外 · sechost.dll（内容未知）",
+      "now": "包外 · sechost.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ucrtbase.dll",
+      "before": "包外 · ucrtbase.dll（内容未知）",
+      "now": "包外 · ucrtbase.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "VERSION.dll",
+      "before": "包外 · VERSION.dll（内容未知）",
+      "now": "包外 · VERSION.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "WS2_32.dll",
+      "before": "包外 · WS2_32.dll（内容未知）",
+      "now": "包外 · WS2_32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    }
+  ],
+  "brief": "EnvScope · 运行对照 v1（成功对照 → 本次）\r\n已人工确认任务可比。按组件名分组，共 18 组。\r\n包内扫描摘要不同 0（路径不同 0，同路径 0）\r\n包内扫描摘要相同 5（其中路径不同 0）\r\n包内摘要待核对 0（路径不同 0），均在包外 12\r\n包内外切换 0（包内转包外 0，包外转包内 0）\r\n仅对照观察到 0，仅本次观察到 1，其中包外 0，同名不唯一 0\r\n建议先做的检查：在相同操作完成后重新采集，核对工作进程与采样时机。\r\n仅反映采样时驻留情况。单侧未观察到不能证明缺失，包外内容未知，磁盘摘要不能证明内存内容或故障原因。"
+}

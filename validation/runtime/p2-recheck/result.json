@@ -1,0 +1,51 @@
+{
+  "product": "e017b906509fa394e590852e986204777bb202f6987a63c89111570d838cdf7f",
+  "windows": "10.0.26300",
+  "native": {
+    "A": {
+      "value": "42",
+      "exit": 0
+    },
+    "B": {
+      "value": "43",
+      "exit": 1
+    },
+    "C": {
+      "value": "42",
+      "exit": 0
+    },
+    "X": {
+      "value": "43",
+      "exit": 1
+    },
+    "N": {
+      "value": "42",
+      "exit": 1
+    },
+    "U": {
+      "value": "43",
+      "exit": 1
+    },
+    "Q": {
+      "value": "43",
+      "exit": 1
+    }
+  },
+  "sql": {
+    "a": {
+      "version": "v0.1.6",
+      "result": "done"
+    },
+    "b": {
+      "version": "v0.1.5",
+      "result": "Runtime error near line 6: vec0 constructor error: Unknown table option: genre"
+    }
+  },
+  "opencv": {
+    "a": "19",
+    "b": "missing ximgproc"
+  },
+  "x86": "暂仅支持 x64 工作进程。仍可使用静态检查。",
+  "ui": "Production resources: file delta 0, source delta 1, first LabCalc.dll, sharing OK",
+  "worker_identified": true
+}

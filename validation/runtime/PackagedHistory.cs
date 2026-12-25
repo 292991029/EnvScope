@@ -44,8 +44,9 @@ class Packaged {
         using(var hash=SHA256.Create())return String.Join("|",Directory.GetFiles(where,"*",SearchOption.AllDirectories).OrderBy(x=>x)
             .Select(x=>Path.GetFileName(x)+"="+Convert.ToBase64String(hash.ComputeHash(File.ReadAllBytes(x)))));
     }
-    static void Exercise(int trial) {
-        using(var p=Process.Start(new ProcessStartInfo(Path.GetFullPath("unpacked/EnvScope.exe")){
+    const string Original="unpacked/Previous.exe";
+    static void Exercise(int trial,string program="unpacked/EnvScope.exe") {
+        using(var p=Process.Start(new ProcessStartInfo(Path.GetFullPath(program)){
             WorkingDirectory=Path.GetFullPath("unpacked"),UseShellExecute=false,WindowStyle=ProcessWindowStyle.Hidden
         }))try {
             Wait(()=>{p.Refresh();return p.MainWindowHandle!=IntPtr.Zero;},"no app window");
@@ -100,6 +101,27 @@ class Packaged {
             Check(choice.Current.ToggleState==ToggleState.Off,"must confirm comparability");
             choice.Toggle();
             Wait(()=>Ready("LoadMessage").Current.Name.Contains("来源变化 0"),"unexpected change");
+            if(FileVersionInfo.GetVersionInfo(program).FilePrivatePart>=3) {
+                Click("PreviewBrief");
+                string brief=((ValuePattern)Ready("DialogPath").GetCurrentPattern(ValuePattern.Pattern)).Current.Value;
+                Check(brief.Contains("运行对照 v1")&&!brief.Contains("Export phase")&&!brief.Contains(".dll")&&!brief.Contains("CheckTarget"),"brief privacy");
+                Click("Back");
+                var stage=(ValuePattern)Ready("LoadStage").GetCurrentPattern(ValuePattern.Pattern);
+                stage.SetValue("different");
+                Wait(()=>Ready("LoadMessage").Current.Name.Contains("阶段已编辑"),"missing edit warning");
+                Check(Find("PreviewBrief")==null||Find("PreviewBrief").Current.IsOffscreen,"edited stage still exports");
+                stage.SetValue("Export phase");
+                choice=(TogglePattern)Ready("ConfirmTask").GetCurrentPattern(TogglePattern.Pattern);
+                Check(choice.Current.ToggleState==ToggleState.Off,"restored stage still confirmed");
+                choice.Toggle();
+                Click("PreviewBrief");
+                Check(brief==((ValuePattern)Ready("DialogPath").GetCurrentPattern(ValuePattern.Pattern)).Current.Value,"unstable report");
+                Click("Back");
+                Click("RefreshTargets");
+                Wait(()=>!Find("PinLoad").Current.IsEnabled&&Ready("LatestLoad").Current.Name.Contains("等待记录"),"detached observation");
+                Check(Ready("PinnedLoad").Current.Name.Contains("Export phase"),"lost baseline");
+                Console.WriteLine("PASS brief preview, cancel and refresh "+trial);
+            }
             Click("CloseRuntime");Click("Share");
             string txt=((ValuePattern)Ready("DialogPath").GetCurrentPattern(ValuePattern.Pattern)).Current.Value;
             Check(!txt.Contains("Export phase")&&!txt.Contains("KERNEL32.dll"),"summary leaking observation");
@@ -138,17 +160,30 @@ class Packaged {
                 Check(vault.GetType().GetMethod("Open").Invoke(vault,new object[]{id})!=null,"legacy reader cannot open P2 static record");
                 string saved=Fingerprint(store);
                 Exercise(2);
+                if(File.Exists(Original))Exercise(2,Original);
                 Check(saved==Fingerprint(store),"reopening modified files");
                 File.WriteAllBytes(side,new byte[]{0,0,0,1});
                 Exercise(3);
                 Check(!File.Exists(side),"sidecar not removed");
+                if(File.Exists(Original)) {
+                    Check(Fingerprint(store)==before,"first round changed original record");
+                    Exercise(1,Original);
+                    string second=Directory.GetFiles(store,"*.esr").Single();
+                    string snapshot=Fingerprint(store);
+                    Exercise(2);
+                    Check(snapshot==Fingerprint(store),"candidate changed P2 files");
+                    File.WriteAllBytes(second,new byte[]{0,0,0,1});
+                    Exercise(3);
+                    Check(!File.Exists(second),"P2 sidecar not removed");
+                    Console.WriteLine("PASS original P2 and candidate exchange attachments in both directions");
+                }
             }finally {child.StandardInput.Close();if(!child.WaitForExit(5000))child.Kill();}
             Check(Fingerprint(store)==before,"data changed");
             File.WriteAllText("app/task.py","print(2)");
             Exercise(4);
             vault.GetType().GetMethod("Forget").Invoke(vault,new object[]{card});
             Check(Directory.GetFiles(store,"*.esc").Length==0,"remaining card");
-            Console.WriteLine("PASS non-elevated, packaged P2 UI, five runs, nonpersistent default, opt-in, reload, 0.3.0 both ways, summary, corruption, deletion, original record unchanged, four samples, real A/B outputs");
+            Console.WriteLine("PASS non-elevated, packaged history UI, five runs, nonpersistent default, opt-in, reload, 0.3.0 both ways, summary, corruption, deletion, original record unchanged, four samples, real A/B outputs");
             return 0;
         }catch(Exception ex){Console.WriteLine(ex);return 1;}
     }

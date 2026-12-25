@@ -40,6 +40,32 @@ def capture(host,p,name,pin=False):
     state=get(host,('pin ' if pin else 'take ')+str(p.pid))
     assert state.get('ok') and p.poll() is None,state.get('error',state.get('warning'))
     assert all(not m['path'] or ':' not in m['path'] for m in state['modules'])
+    # Probe uses a fixed synthetic task label. Check only the formatted payload,
+    # not the lab's local module inventory, which intentionally names fixtures.
+    if state.get('brief'):
+        brief=state['brief']
+        assert '共 '+str(len(state['rows']))+' 组' in brief
+        assert '任务完成后' not in brief.replace(' ','')
+        assert all(r['name'].lower() not in brief.lower() for r in state['rows'])
+        # OS modules (e.g. apphelp.dll) may also disappear between samples.
+        prior_only=sum(r['now']=='—' for r in state['rows'])
+        now_only=sum(r['before']=='—' for r in state['rows'])
+        assert f'仅对照观察到 {prior_only}，仅本次观察到 {now_only}，' in brief
+        assert not any(c in brief for c in ('/',chr(92),'@'))
+        if name=='native-U':assert prior_only>=1
+        if name=='native-C':assert '不同路径的扫描内容相同' in brief
+        expected={
+            'native-B':'包内扫描摘要不同 1（路径不同 1',
+            'native-C':'包内扫描摘要相同 1（其中路径不同 1',
+            'native-X':'包内转包外 1',
+            'native-U':f'仅对照观察到 {prior_only}，',
+            'sql-b':'包内扫描摘要不同 1（路径不同 1',
+            'image-b':'包内扫描摘要不同 1（路径不同 1',
+            'py-error':'包内扫描摘要不同 0',
+        }
+        if name in expected:
+            assert expected[name] in brief,(name,brief)
+            summary.setdefault('brief_cases',[]).append(name)
     save(out/(name+'.json'),state)
     return state
 def check_row(state,leaf,path,rank=None):
@@ -109,6 +135,9 @@ def native():
         print(summary['ui'],flush=True)
         for child in [a,b]:emit(child,'')
     (lab/'runtime-pair.png').rename(out/'runtime-pair.png')
+    if (lab/'runtime-brief.png').exists():
+        (lab/'runtime-brief.png').rename(out/'runtime-brief.png')
+        summary['brief']='verified changed digest and excluded component name and stage'
 def unpack(prefix,folder):
     file,=[p for n,p in files.items() if n.startswith(prefix)]
     with zipfile.ZipFile(file) as z:z.extractall(folder)
@@ -206,4 +235,5 @@ if __name__=='__main__':
         sp.run([FX,'/nologo','/platform:x64','/r:System.Web.Extensions.dll','/out:Probe.exe',BASE/'Probe.cs'],cwd=tmp,check=True)
         native();sql();python()
     assert sha(product)==summary['product']
+    if 'brief' in summary:assert len(summary.get('brief_cases',[]))==7
     save(out/'result.json',summary)

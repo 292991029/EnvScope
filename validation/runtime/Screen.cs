@@ -90,6 +90,13 @@ class Screen {
         var first=N<ListBox>("LoadRows").Items[0];
         Require((string)first.GetType().GetProperty("Name").GetValue(first,null)=="LabCalc.dll","wrong rank");
         Image("runtime-pair");
+        if(root.FindName("PreviewBrief")!=null) {
+            Click("PreviewBrief");
+            string text=N<TextBox>("DialogPath").Text;
+            Require(text.Contains("包内扫描摘要不同 1（路径不同 1")&&!text.Contains("LabCalc")&&!text.Contains("计算完成后"),"bad brief");
+            Image("runtime-brief");
+            Click("Back");
+        }
         Click("CloseRuntime");
         Click("Share");
         Require(!N<TextBox>("DialogPath").Text.Contains("LabCalc"),"sharing");

@@ -108,6 +108,7 @@ namespace EnvScope
         public Card Save(Snapshot s,string title,CancellationToken cancel) {
             return SaveWithRuntime(s,title,null,cancel);
         }
+        partial void RuntimeFlushed();
         internal Card SaveWithRuntime(Snapshot s,string title,LoadView runtime,CancellationToken cancel) {
             if(s.Outline)throw new InvalidOperationException("快速查看不能保存为成功记录。");
             if(!s.Complete) throw new InvalidOperationException("有些位置无法读取。请解决读写问题后再记为可用，避免把缺失的内容误当成正常状态。");
@@ -145,6 +146,7 @@ namespace EnvScope
                         file.Write(extra,0,extra.Length);
                         file.Flush(true);
                     }
+                    RuntimeFlushed();
                     cancel.ThrowIfCancellationRequested();
                 }
                 File.Move(temp,destination);
@@ -155,6 +157,19 @@ namespace EnvScope
                 if(mine) try { Safe.Check(temp); File.Delete(temp); } catch (Exception) { }
             }
         }
+        // Acquire the whole set before unlinking any member. A shared reader on
+        // the main record or journal must not cost the user their attachment.
+        static FileStream ReserveRemoval(string path,bool optional) {
+            try {
+                Safe.Check(path);
+                if((File.GetAttributes(path)&FileAttributes.ReadOnly)!=0)
+                    throw new InvalidOperationException("记录文件为只读，未删除。");
+                return new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Delete);
+            } catch(FileNotFoundException) {
+                if(!optional)throw;
+                return null;
+            }
+        }
         public void Forget(Card card) {
             if(card==null || !IsId(card.Id))throw new InvalidDataException();
             using(RecordLock(card.Id)) {
@@ -162,17 +177,14 @@ namespace EnvScope
                 Card current=Read(card.Id,false,out ignored);
                 if(!Util.Equal.Equals(current.Root,card.Root) || current.At!=card.At) throw new InvalidOperationException("记录已经改变，请重新打开。");
                 string path=RecordPath(card.Id);
-                Safe.Check(path);
                 string journal=Journal(card.Id);
-                if(current.HasRuntime) {
-                    string attachment=RuntimePath(card.Id);
-                    try {Safe.Check(attachment);File.Delete(attachment);}
-                    catch(FileNotFoundException) { /* Already missing. Keep deletion available. */ }
+                using(var record=ReserveRemoval(path,false))
+                using(var attempts=ReserveRemoval(journal,true))
+                using(var attachment=current.HasRuntime?ReserveRemoval(RuntimePath(card.Id),true):null) {
+                    if(attachment!=null)File.Delete(attachment.Name);
+                    if(attempts!=null)File.Delete(attempts.Name);
+                    File.Delete(record.Name);
                 }
-                if(File.Exists(journal)) {
-                    Safe.Check(journal);File.Delete(journal);
-                }
-                File.Delete(path);
             }
         }
     }

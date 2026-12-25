@@ -1,0 +1,248 @@
+{
+  "ok": true,
+  "warning": "",
+  "modules": [
+    {
+      "name": "ntdll.dll",
+      "path": null
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "path": null
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "path": null
+    },
+    {
+      "name": "ucrtbase.dll",
+      "path": null
+    },
+    {
+      "name": "libreadline8.dll",
+      "path": "libreadline8.dll"
+    },
+    {
+      "name": "zlib1.dll",
+      "path": "zlib1.dll"
+    },
+    {
+      "name": "USER32.dll",
+      "path": null
+    },
+    {
+      "name": "win32u.dll",
+      "path": null
+    },
+    {
+      "name": "libtermcap-0.dll",
+      "path": "libtermcap-0.dll"
+    },
+    {
+      "name": "GDI32.dll",
+      "path": null
+    },
+    {
+      "name": "gdi32full.dll",
+      "path": null
+    },
+    {
+      "name": "msvcp_win.dll",
+      "path": null
+    },
+    {
+      "name": "IMM32.DLL",
+      "path": null
+    },
+    {
+      "name": "advapi32.dll",
+      "path": null
+    },
+    {
+      "name": "msvcrt.dll",
+      "path": null
+    },
+    {
+      "name": "sechost.dll",
+      "path": null
+    },
+    {
+      "name": "RPCRT4.dll",
+      "path": null
+    },
+    {
+      "name": "CRYPTBASE.DLL",
+      "path": null
+    },
+    {
+      "name": "bcryptPrimitives.dll",
+      "path": null
+    },
+    {
+      "name": "vec0.dll",
+      "path": "a/sqlite_vec/vec0.dll"
+    }
+  ],
+  "rows": [
+    {
+      "name": "libreadline8.dll",
+      "before": "libreadline8.dll · 扫描摘要 5279a6c20533",
+      "now": "libreadline8.dll · 扫描摘要 5279a6c20533",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "libtermcap-0.dll",
+      "before": "libtermcap-0.dll · 扫描摘要 2d385ceed73c",
+      "now": "libtermcap-0.dll · 扫描摘要 2d385ceed73c",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "vec0.dll",
+      "before": "a/sqlite_vec/vec0.dll · 扫描摘要 74e63ab75299",
+      "now": "a/sqlite_vec/vec0.dll · 扫描摘要 74e63ab75299",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "zlib1.dll",
+      "before": "zlib1.dll · 扫描摘要 1dc85208162e",
+      "now": "zlib1.dll · 扫描摘要 1dc85208162e",
+      "note": "同路径 · 扫描内容相同",
+      "moved": false,
+      "rank": 4
+    },
+    {
+      "name": "advapi32.dll",
+      "before": "包外 · advapi32.dll（内容未知）",
+      "now": "包外 · advapi32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "bcryptPrimitives.dll",
+      "before": "包外 · bcryptPrimitives.dll（内容未知）",
+      "now": "包外 · bcryptPrimitives.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "CRYPTBASE.DLL",
+      "before": "包外 · CRYPTBASE.DLL（内容未知）",
+      "now": "包外 · CRYPTBASE.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "GDI32.dll",
+      "before": "包外 · GDI32.dll（内容未知）",
+      "now": "包外 · GDI32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "gdi32full.dll",
+      "before": "包外 · gdi32full.dll（内容未知）",
+      "now": "包外 · gdi32full.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "IMM32.DLL",
+      "before": "包外 · IMM32.DLL（内容未知）",
+      "now": "包外 · IMM32.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "before": "包外 · KERNEL32.DLL（内容未知）",
+      "now": "包外 · KERNEL32.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "before": "包外 · KERNELBASE.dll（内容未知）",
+      "now": "包外 · KERNELBASE.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "msvcp_win.dll",
+      "before": "包外 · msvcp_win.dll（内容未知）",
+      "now": "包外 · msvcp_win.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "msvcrt.dll",
+      "before": "包外 · msvcrt.dll（内容未知）",
+      "now": "包外 · msvcrt.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ntdll.dll",
+      "before": "包外 · ntdll.dll（内容未知）",
+      "now": "包外 · ntdll.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "RPCRT4.dll",
+      "before": "包外 · RPCRT4.dll（内容未知）",
+      "now": "包外 · RPCRT4.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "sechost.dll",
+      "before": "包外 · sechost.dll（内容未知）",
+      "now": "包外 · sechost.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ucrtbase.dll",
+      "before": "包外 · ucrtbase.dll（内容未知）",
+      "now": "包外 · ucrtbase.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "USER32.dll",
+      "before": "包外 · USER32.dll（内容未知）",
+      "now": "包外 · USER32.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "win32u.dll",
+      "before": "包外 · win32u.dll（内容未知）",
+      "now": "包外 · win32u.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "product": "b67ee0e10a6bcc13483b43223a735d4537486bb17f6a81c8234102a38ce4cd40",
+  "windows": "10.0.26300",
+  "native": {
+    "A": {
+      "value": "42",
+      "exit": 0
+    },
+    "B": {
+      "value": "43",
+      "exit": 1
+    },
+    "C": {
+      "value": "42",
+      "exit": 0
+    },
+    "X": {
+      "value": "43",
+      "exit": 1
+    },
+    "N": {
+      "value": "42",
+      "exit": 1
+    },
+    "U": {
+      "value": "43",
+      "exit": 1
+    },
+    "Q": {
+      "value": "43",
+      "exit": 1
+    }
+  },
+  "sql": {
+    "a": {
+      "version": "v0.1.6",
+      "result": "done"
+    },
+    "b": {
+      "version": "v0.1.5",
+      "result": "Runtime error near line 6: vec0 constructor error: Unknown table option: genre"
+    }
+  },
+  "opencv": {
+    "a": "19",
+    "b": "missing ximgproc"
+  },
+  "brief_cases": [
+    "native-B",
+    "native-C",
+    "native-X",
+    "native-U",
+    "sql-b",
+    "py-error",
+    "image-b"
+  ],
+  "x86": "暂仅支持 x64 工作进程。仍可使用静态检查。",
+  "ui": "Production resources: file delta 0, source delta 1, first LabCalc.dll, sharing OK",
+  "brief": "verified changed digest and excluded component name and stage",
+  "worker_identified": true
+}

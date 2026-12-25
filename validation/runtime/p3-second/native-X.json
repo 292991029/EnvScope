@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "warning": "",
+  "modules": [
+    {
+      "name": "ntdll.dll",
+      "path": null
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "path": null
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "path": null
+    },
+    {
+      "name": "LabCalc.dll",
+      "path": null
+    }
+  ],
+  "rows": [
+    {
+      "name": "LabCalc.dll",
+      "before": "good/LabCalc.dll · 扫描摘要 3d3bc567ec28",
+      "now": "包外 · LabCalc.dll（内容未知）",
+      "note": "包内转包外 · 包外未知",
+      "moved": true,
+      "rank": 1
+    },
+    {
+      "name": "apphelp.dll",
+      "before": "包外 · apphelp.dll（内容未知）",
+      "now": "—",
+      "note": "本次未观察到",
+      "moved": false,
+      "rank": 2
+    },
+    {
+      "name": "KERNEL32.DLL",
+      "before": "包外 · KERNEL32.DLL（内容未知）",
+      "now": "包外 · KERNEL32.DLL（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "KERNELBASE.dll",
+      "before": "包外 · KERNELBASE.dll（内容未知）",
+      "now": "包外 · KERNELBASE.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    },
+    {
+      "name": "ntdll.dll",
+      "before": "包外 · ntdll.dll（内容未知）",
+      "now": "包外 · ntdll.dll（内容未知）",
+      "note": "均在包外 · 无法核对",
+      "moved": false,
+      "rank": 5
+    }
+  ],
+  "brief": "EnvScope · 运行对照 v1（成功对照 → 本次）\r\n已人工确认任务可比。按组件名分组，共 5 组。\r\n包内扫描摘要不同 0（路径不同 0，同路径 0）\r\n包内扫描摘要相同 0（其中路径不同 0）\r\n包内摘要待核对 0（路径不同 0），均在包外 3\r\n包内外切换 1（包内转包外 1，包外转包内 0）\r\n仅对照观察到 1，仅本次观察到 0，其中包外 1，同名不唯一 0\r\n建议先做的检查：先核对启动方式和工作目录，查明包内外来源切换的原因。\r\n仅反映采样时驻留情况。单侧未观察到不能证明缺失，包外内容未知，磁盘摘要不能证明内存内容或故障原因。"
+}

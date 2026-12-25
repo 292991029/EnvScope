@@ -160,7 +160,7 @@ namespace EnvScope
                     Load(paths[0],null,null,"");
                 });
             };
-            Text("VersionLabel","v"+Util.AppVersion+" P2");
+            Text("VersionLabel","v"+Util.AppVersion+" P3.2");
             LoadCatalog();
             Home();
         }
@@ -218,7 +218,9 @@ namespace EnvScope
         void Rows(params Fact[] rows) { N<ItemsControl>("DialogFacts").ItemsSource=rows; }
         void Plain(string value) {
             Show("DialogPath",true);
-            N<TextBox>("DialogPath").Text=value;
+            var preview=N<TextBox>("DialogPath");
+            preview.Text=value;
+            preview.ScrollToHome();
         }
         void Dismiss() {
             inputFile=null;

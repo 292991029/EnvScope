@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace EnvScope
 {
-    // Session-only objects. No reference from Snapshot, Vault, sharing or recovery.
+    // Only the opt-in vault sidecar persists observations. Never serialize these rows into a report.
     internal sealed class LoadedFile
     {
         internal string Name,Relative;
@@ -66,12 +66,17 @@ namespace EnvScope
         }
     }
 
+    internal enum LoadOutcome {
+        Uncompared, Ambiguous, OnlyNow, OnlyBefore, External, ToExternal, ToInternal, Unknown, Changed, Equal
+    }
+
     internal sealed class LoadLine
     {
         public string Name {get;set;}
         public string Prior {get;set;}
         public string Now {get;set;}
         public string Note {get;set;}
+        internal LoadOutcome Outcome;
         internal int Rank=4;
         public bool Priority { get {return Rank==0;} }
         internal bool Moved,Outside;
@@ -90,23 +95,29 @@ namespace EnvScope
                 var a=old[key].ToList();var b=now[key].ToList();
                 var row=new LoadLine{Name=key,Prior=Show(a),Now=Show(b),Outside=a.Concat(b).Any(f=>f.External)};
                 rows.Add(row);
-                if(a.Count>1||b.Count>1) {row.Note="对应不唯一";row.Rank=2;continue;}
+                if(a.Count>1||b.Count>1) {row.Outcome=LoadOutcome.Ambiguous;row.Note="对应不唯一";row.Rank=2;continue;}
                 if(prior==null) {row.Note=row.Outside?"包外 · 未读内容":"包内";row.Rank=row.Outside?5:3;continue;}
                 if(!compare) {row.Note="仅并列";row.Rank=row.Outside?5:3;continue;}
                 if(a.Count==0||b.Count==0) {
+                    row.Outcome=a.Count==0?LoadOutcome.OnlyNow:LoadOutcome.OnlyBefore;
                     row.Note=a.Count==0?"仅本次观察到":"本次未观察到";row.Rank=2;continue;
                 }
                 var x=a[0]; var y=b[0];
-                if(x.External && y.External) {row.Rank=5;row.Note="均在包外 · 无法核对";continue;}
+                if(x.External && y.External) {row.Rank=5;row.Outcome=LoadOutcome.External;row.Note="均在包外 · 无法核对";continue;}
                 row.Moved=!Util.Equal.Equals(x.Relative,y.Relative);
-                if(row.Outside) {row.Rank=1;row.Note="来源变化 · 包外未知";continue;}
+                if(row.Outside) {
+                    row.Outcome=y.External?LoadOutcome.ToExternal:LoadOutcome.ToInternal;
+                    row.Rank=1;
+                    row.Note=(y.External?"包内转包外":"包外转包内")+" · 包外未知";
+                    continue;
+                }
                 if(x.Changed||y.Changed||x.Digest==null||y.Digest==null) {
-                    row.Note=row.Moved?"路径变化 · 内容待核对":"同路径 · 内容待核对";row.Rank=2;continue;
+                    row.Outcome=LoadOutcome.Unknown;row.Note=row.Moved?"路径变化 · 内容待核对":"同路径 · 内容待核对";row.Rank=2;continue;
                 }
                 if(!Util.Same(x.Digest,y.Digest)) {
-                    row.Rank=0;row.Note=row.Moved?"优先核对 · 路径和摘要变化":"同路径 · 扫描摘要变化";continue;
+                    row.Outcome=LoadOutcome.Changed;row.Rank=0;row.Note=row.Moved?"优先核对 · 路径和摘要变化":"同路径 · 扫描摘要变化";continue;
                 }
-                row.Rank=row.Moved?3:4;
+                row.Outcome=LoadOutcome.Equal;row.Rank=row.Moved?3:4;
                 row.Note=row.Moved?"低优先 · 扫描内容相同":"同路径 · 扫描内容相同";
             }
             return rows.OrderBy(x=>x.Rank).ThenBy(x=>x.Name,Util.Equal).ToList();
