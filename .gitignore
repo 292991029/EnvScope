@@ -18,3 +18,9 @@ Desktop.ini
 *.esr
 /validation/runtime/smoke-*/
 /validation/runtime/result-*/
+
+# Local development notes and milestone reports
+/docs/P1运行组件验证.md
+/docs/P2运行组件验证.md
+/docs/P3运行对照验证.md
+/docs/继续开发规划-运行组件对照.md
