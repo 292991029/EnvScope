@@ -24,3 +24,6 @@ Desktop.ini
 /docs/P2运行组件验证.md
 /docs/P3运行对照验证.md
 /docs/继续开发规划-运行组件对照.md
+/validation/runtime/p2-recheck/
+/validation/runtime/p3-check/
+/validation/runtime/p3-second/

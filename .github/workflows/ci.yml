@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and run offline tests
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Mode All
+      - name: Package preview archive
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\PackagePreview.ps1
+      - name: Upload portable preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnvScope-P3-preview-win-x64
+          path: dist/P3-preview-2/EnvScope-P3-preview-win-x64.zip
+          retention-days: 14
