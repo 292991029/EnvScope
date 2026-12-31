@@ -60,6 +60,8 @@ namespace EnvScope
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Process32Next(SafeFileHandle h,ref ProcessRow item);
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true,EntryPoint="Module32FirstW")] static extern bool Module32First(SafeFileHandle h,ref ModuleRow item);
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true,EntryPoint="Module32NextW")] static extern bool Module32Next(SafeFileHandle h,ref ModuleRow item);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true)] static extern uint K32GetMappedFileNameW(SafeFileHandle p,IntPtr address,StringBuilder path,uint size);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true)] static extern uint QueryDosDeviceW(string drive,StringBuilder path,int size);
         [DllImport("kernel32.dll",SetLastError=true)] static extern bool IsWow64Process2(SafeFileHandle p,out ushort machine,out ushort native);
         [DllImport("advapi32.dll",SetLastError=true)] static extern bool OpenProcessToken(SafeFileHandle p,uint access,out SafeFileHandle token);
         [DllImport("advapi32.dll",SetLastError=true)] static extern bool GetTokenInformation(SafeFileHandle token,int kind,IntPtr buffer,int bytes,out int size);
@@ -132,6 +134,30 @@ namespace EnvScope
         static void Verify(SafeFileHandle p,RunningTarget t,Snapshot scan) {
             if(Started(p)!=t.Birth || !Util.Equal.Equals(Image(p,scan),t.Image))throw new InvalidOperationException(Gone);
         }
+        // Toolhelp can replace characters outside the system code page with '?',
+        // even when Module32FirstW/NextW are used. Never match a wildcard or
+        // classify such a path as external. Recover its exact mapped filename
+        // using only PROCESS_QUERY_INFORMATION (no PROCESS_VM_READ).
+        static string RecoverModulePath(RunningTarget target,Snapshot scan,ModuleRow item,string path) {
+            if(path.Length<3 || path[1]!=':' || path[2]!='\\' || item.Address==IntPtr.Zero)return null;
+            using(var query=OpenProcess(0x400,false,target.Id)) {
+                if(query.IsInvalid)return null;
+                Verify(query,target,scan);
+                using(var caller=WindowsIdentity.GetCurrent())
+                    if(!SameOwner(query,caller.User))throw new InvalidOperationException(Denied);
+                var device=new StringBuilder(32768);
+                if(QueryDosDeviceW(path.Substring(0,2),device,device.Capacity)==0)return null;
+                var mapped=new StringBuilder(32768);
+                uint size=K32GetMappedFileNameW(query,item.Address,mapped,(uint)mapped.Capacity);
+                Verify(query,target,scan);
+                if(size==0 || size>=mapped.Capacity)return null;
+                string prefix=device.ToString().Split('\\0')[0]+"\\";
+                if(!mapped.ToString().StartsWith(prefix,StringComparison.OrdinalIgnoreCase))return null;
+                string actual=path.Substring(0,2)+mapped.ToString().Substring(prefix.Length-1);
+                if(actual.Length>=259 || actual.IndexOf('?')>=0)return null;
+                return actual;
+            }
+        }
         internal static LoadView Capture(Snapshot scan,RunningTarget target,string stage,CancellationToken cancel) {
             cancel.ThrowIfCancellationRequested();
             if(scan.Outline||target==null||target.Id==0||String.IsNullOrEmpty(target.Image))throw new InvalidOperationException(Gone);
@@ -166,6 +192,10 @@ namespace EnvScope
                             if(item.Process!=target.Id || String.IsNullOrEmpty(item.Path)||item.Path.Length>=259) {CaptureDiagnostic("invalid row: pid="+(item.Process==target.Id)+", len="+(item.Path==null?-1:item.Path.Length));view.Warning=Partial;continue;}
                             string path=item.Path;
                             if(Util.Begins(path,@"\\?\"))path=path.Substring(4);
+                            if(path.IndexOf('?')>=0) {
+                                path=RecoverModulePath(target,scan,item,path);
+                                if(path==null) {CaptureDiagnostic("unicode recovery unavailable");view.Warning=Partial;continue;}
+                            }
                             if(Util.Equal.Equals(path,expectedImage))sawImage=true;
                             else if(Util.Equal.Equals(Path.GetFileName(path),Path.GetFileName(expectedImage)))CaptureDiagnostic("image spelling mismatch: "+String.Join(",",Enumerable.Range(0,Math.Min(path.Length,expectedImage.Length)).Where(i=>Char.ToUpperInvariant(path[i])!=Char.ToUpperInvariant(expectedImage[i])).Select(i=>i+":"+((int)path[i]).ToString("X4")+"/"+((int)expectedImage[i]).ToString("X4"))));
                             if(!Util.Ends(path,".dll")&&!Util.Ends(path,".pyd"))continue;
