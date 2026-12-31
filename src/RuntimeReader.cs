@@ -29,7 +29,6 @@ namespace EnvScope
     {
         // The test build can pause exactly between native enumeration and final identity verification.
         static partial void FirstModuleRead();
-        static partial void CaptureDiagnostic(string reason);
         const string Gone="目标已退出或实例已更换，请刷新后重新选择。";
         const string Denied="当前权限无法读取此进程。仍可使用静态检查。";
         const string Unsupported="暂仅支持 x64 工作进程。仍可使用静态检查。";
@@ -151,12 +150,21 @@ namespace EnvScope
                 uint size=K32GetMappedFileNameW(query,item.Address,mapped,(uint)mapped.Capacity);
                 Verify(query,target,scan);
                 if(size==0 || size>=mapped.Capacity)return null;
-                string prefix=device.ToString().Split('\0')[0]+"\\";
-                if(!mapped.ToString().StartsWith(prefix,StringComparison.OrdinalIgnoreCase))return null;
-                string actual=path.Substring(0,2)+mapped.ToString().Substring(prefix.Length-1);
-                if(actual.Length>=259 || actual.IndexOf('?')>=0)return null;
-                return actual;
+                return MappedDosPath(path,device.ToString().Split('\0')[0],mapped.ToString());
             }
+        }
+        // The native mapped name is authoritative; also reject a discordant
+        // snapshot spelling (e.g. the original module address has been reused).
+        internal static string MappedDosPath(string observed,string device,string mapped) {
+            if(String.IsNullOrEmpty(device)||String.IsNullOrEmpty(mapped)||
+                observed.Length<3||observed[1]!=':'||observed[2]!='\\')return null;
+            string prefix=device+"\\";
+            if(!mapped.StartsWith(prefix,StringComparison.OrdinalIgnoreCase))return null;
+            string actual=observed.Substring(0,2)+mapped.Substring(prefix.Length-1);
+            if(actual.Length>=259||actual.IndexOf('?')>=0||actual.Length!=observed.Length)return null;
+            for(int i=0;i<actual.Length;i++)
+                if(observed[i]!='?'&&Char.ToUpperInvariant(observed[i])!=Char.ToUpperInvariant(actual[i]))return null;
+            return actual;
         }
         internal static LoadView Capture(Snapshot scan,RunningTarget target,string stage,CancellationToken cancel) {
             cancel.ThrowIfCancellationRequested();
@@ -189,23 +197,22 @@ namespace EnvScope
                         bool sawImage=false;
                         do {
                             cancel.ThrowIfCancellationRequested();
-                            if(item.Process!=target.Id || String.IsNullOrEmpty(item.Path)||item.Path.Length>=259) {CaptureDiagnostic("invalid row: pid="+(item.Process==target.Id)+", len="+(item.Path==null?-1:item.Path.Length));view.Warning=Partial;continue;}
+                            if(item.Process!=target.Id || String.IsNullOrEmpty(item.Path)||item.Path.Length>=259) {view.Warning=Partial;continue;}
                             string path=item.Path;
                             if(Util.Begins(path,@"\\?\"))path=path.Substring(4);
                             if(path.IndexOf('?')>=0) {
                                 path=RecoverModulePath(target,scan,item,path);
-                                if(path==null) {CaptureDiagnostic("unicode recovery unavailable");view.Warning=Partial;continue;}
+                                if(path==null) {view.Warning=Partial;continue;}
                             }
                             if(Util.Equal.Equals(path,expectedImage))sawImage=true;
-                            else if(Util.Equal.Equals(Path.GetFileName(path),Path.GetFileName(expectedImage)))CaptureDiagnostic("image spelling mismatch: "+String.Join(",",Enumerable.Range(0,Math.Min(path.Length,expectedImage.Length)).Where(i=>Char.ToUpperInvariant(path[i])!=Char.ToUpperInvariant(expectedImage[i])).Select(i=>i+":"+((int)path[i]).ToString("X4")+"/"+((int)expectedImage[i]).ToString("X4"))));
                             if(!Util.Ends(path,".dll")&&!Util.Ends(path,".pyd"))continue;
                             if(view.Files.Count>=4096) {view.Warning=Partial;break;}
                             try {view.Files.Add(LoadedFile.From(scan,path));}
-                            catch(InvalidDataException) {CaptureDiagnostic("invalid data");view.Warning=Partial;}
-                            catch(ArgumentException) {CaptureDiagnostic("invalid argument");view.Warning=Partial;}
+                            catch(InvalidDataException) {view.Warning=Partial;}
+                            catch(ArgumentException) {view.Warning=Partial;}
                         } while(Module32Next(modules,ref item));
                         int endError=Marshal.GetLastWin32Error();
-                        if(endError!=18||!sawImage) {CaptureDiagnostic("end="+endError+", sawImage="+sawImage);view.Warning=Partial;}
+                        if(endError!=18||!sawImage)view.Warning=Partial;
                         break;
                     }
                 }
