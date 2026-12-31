@@ -151,7 +151,7 @@ namespace EnvScope
                 uint size=K32GetMappedFileNameW(query,item.Address,mapped,(uint)mapped.Capacity);
                 Verify(query,target,scan);
                 if(size==0 || size>=mapped.Capacity)return null;
-                string prefix=device.ToString().Split('\\0')[0]+"\\";
+                string prefix=device.ToString().Split('\0')[0]+"\\";
                 if(!mapped.ToString().StartsWith(prefix,StringComparison.OrdinalIgnoreCase))return null;
                 string actual=path.Substring(0,2)+mapped.ToString().Substring(prefix.Length-1);
                 if(actual.Length>=259 || actual.IndexOf('?')>=0)return null;
