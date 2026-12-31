@@ -167,7 +167,7 @@ namespace EnvScope
                             string path=item.Path;
                             if(Util.Begins(path,@"\\?\"))path=path.Substring(4);
                             if(Util.Equal.Equals(path,expectedImage))sawImage=true;
-                            else if(Util.Equal.Equals(Path.GetFileName(path),Path.GetFileName(expectedImage)))CaptureDiagnostic("image spelling mismatch, observed and expected lengths: "+path.Length+"/"+expectedImage.Length);
+                            else if(Util.Equal.Equals(Path.GetFileName(path),Path.GetFileName(expectedImage)))CaptureDiagnostic("image spelling mismatch: "+String.Join(",",Enumerable.Range(0,Math.Min(path.Length,expectedImage.Length)).Where(i=>Char.ToUpperInvariant(path[i])!=Char.ToUpperInvariant(expectedImage[i])).Select(i=>i+":"+((int)path[i]).ToString("X4")+"/"+((int)expectedImage[i]).ToString("X4"))));
                             if(!Util.Ends(path,".dll")&&!Util.Ends(path,".pyd"))continue;
                             if(view.Files.Count>=4096) {view.Warning=Partial;break;}
                             try {view.Files.Add(LoadedFile.From(scan,path));}
