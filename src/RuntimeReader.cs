@@ -58,8 +58,8 @@ namespace EnvScope
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool QueryFullProcessImageName(SafeFileHandle p,uint flags,StringBuilder path,ref int size);
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Process32First(SafeFileHandle h,ref ProcessRow item);
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Process32Next(SafeFileHandle h,ref ProcessRow item);
-        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Module32First(SafeFileHandle h,ref ModuleRow item);
-        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Module32Next(SafeFileHandle h,ref ModuleRow item);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true,EntryPoint="Module32FirstW")] static extern bool Module32First(SafeFileHandle h,ref ModuleRow item);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true,EntryPoint="Module32NextW")] static extern bool Module32Next(SafeFileHandle h,ref ModuleRow item);
         [DllImport("kernel32.dll",SetLastError=true)] static extern bool IsWow64Process2(SafeFileHandle p,out ushort machine,out ushort native);
         [DllImport("advapi32.dll",SetLastError=true)] static extern bool OpenProcessToken(SafeFileHandle p,uint access,out SafeFileHandle token);
         [DllImport("advapi32.dll",SetLastError=true)] static extern bool GetTokenInformation(SafeFileHandle token,int kind,IntPtr buffer,int bytes,out int size);
