@@ -12,6 +12,7 @@ namespace EnvScope
     internal static partial class RuntimeReader
     {
         internal static Action OnFirst;
+        static partial void CaptureDiagnostic(string reason) { Console.WriteLine("CaptureDiagnostic: "+reason); }
         static partial void FirstModuleRead() { if(OnFirst!=null)OnFirst(); }
         internal static bool DenialFromWindows(uint id) {
             // This handle can wait only. GetProcessTimes must reject the real query.

@@ -29,6 +29,7 @@ namespace EnvScope
     {
         // The test build can pause exactly between native enumeration and final identity verification.
         static partial void FirstModuleRead();
+        static partial void CaptureDiagnostic(string reason);
         const string Gone="目标已退出或实例已更换，请刷新后重新选择。";
         const string Denied="当前权限无法读取此进程。仍可使用静态检查。";
         const string Unsupported="暂仅支持 x64 工作进程。仍可使用静态检查。";
@@ -162,17 +163,19 @@ namespace EnvScope
                         bool sawImage=false;
                         do {
                             cancel.ThrowIfCancellationRequested();
-                            if(item.Process!=target.Id || String.IsNullOrEmpty(item.Path)||item.Path.Length>=259) {view.Warning=Partial;continue;}
+                            if(item.Process!=target.Id || String.IsNullOrEmpty(item.Path)||item.Path.Length>=259) {CaptureDiagnostic("invalid row: pid="+(item.Process==target.Id)+", len="+(item.Path==null?-1:item.Path.Length));view.Warning=Partial;continue;}
                             string path=item.Path;
                             if(Util.Begins(path,@"\\?\"))path=path.Substring(4);
                             if(Util.Equal.Equals(path,expectedImage))sawImage=true;
+                            else if(Util.Equal.Equals(Path.GetFileName(path),Path.GetFileName(expectedImage)))CaptureDiagnostic("image spelling mismatch, observed and expected lengths: "+path.Length+"/"+expectedImage.Length);
                             if(!Util.Ends(path,".dll")&&!Util.Ends(path,".pyd"))continue;
                             if(view.Files.Count>=4096) {view.Warning=Partial;break;}
                             try {view.Files.Add(LoadedFile.From(scan,path));}
-                            catch(InvalidDataException) {view.Warning=Partial;}
-                            catch(ArgumentException) {view.Warning=Partial;}
+                            catch(InvalidDataException) {CaptureDiagnostic("invalid data");view.Warning=Partial;}
+                            catch(ArgumentException) {CaptureDiagnostic("invalid argument");view.Warning=Partial;}
                         } while(Module32Next(modules,ref item));
-                        if(Marshal.GetLastWin32Error()!=18||!sawImage)view.Warning=Partial;
+                        int endError=Marshal.GetLastWin32Error();
+                        if(endError!=18||!sawImage) {CaptureDiagnostic("end="+endError+", sawImage="+sawImage);view.Warning=Partial;}
                         break;
                     }
                 }
