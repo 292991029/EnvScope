@@ -57,8 +57,10 @@ namespace EnvScope
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool QueryFullProcessImageName(SafeFileHandle p,uint flags,StringBuilder path,ref int size);
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Process32First(SafeFileHandle h,ref ProcessRow item);
         [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Process32Next(SafeFileHandle h,ref ProcessRow item);
-        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Module32First(SafeFileHandle h,ref ModuleRow item);
-        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode)] static extern bool Module32Next(SafeFileHandle h,ref ModuleRow item);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true,EntryPoint="Module32FirstW")] static extern bool Module32First(SafeFileHandle h,ref ModuleRow item);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true,EntryPoint="Module32NextW")] static extern bool Module32Next(SafeFileHandle h,ref ModuleRow item);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true)] static extern uint K32GetMappedFileNameW(SafeFileHandle p,IntPtr address,StringBuilder path,uint size);
+        [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Unicode,ExactSpelling=true)] static extern uint QueryDosDeviceW(string drive,StringBuilder path,int size);
         [DllImport("kernel32.dll",SetLastError=true)] static extern bool IsWow64Process2(SafeFileHandle p,out ushort machine,out ushort native);
         [DllImport("advapi32.dll",SetLastError=true)] static extern bool OpenProcessToken(SafeFileHandle p,uint access,out SafeFileHandle token);
         [DllImport("advapi32.dll",SetLastError=true)] static extern bool GetTokenInformation(SafeFileHandle token,int kind,IntPtr buffer,int bytes,out int size);
@@ -131,6 +133,39 @@ namespace EnvScope
         static void Verify(SafeFileHandle p,RunningTarget t,Snapshot scan) {
             if(Started(p)!=t.Birth || !Util.Equal.Equals(Image(p,scan),t.Image))throw new InvalidOperationException(Gone);
         }
+        // Toolhelp can replace characters outside the system code page with '?',
+        // even when Module32FirstW/NextW are used. Never match a wildcard or
+        // classify such a path as external. Recover its exact mapped filename
+        // using only PROCESS_QUERY_INFORMATION (no PROCESS_VM_READ).
+        static string RecoverModulePath(RunningTarget target,Snapshot scan,ModuleRow item,string path) {
+            if(path.Length<3 || path[1]!=':' || path[2]!='\\' || item.Address==IntPtr.Zero)return null;
+            using(var query=OpenProcess(0x400,false,target.Id)) {
+                if(query.IsInvalid)return null;
+                Verify(query,target,scan);
+                using(var caller=WindowsIdentity.GetCurrent())
+                    if(!SameOwner(query,caller.User))throw new InvalidOperationException(Denied);
+                var device=new StringBuilder(32768);
+                if(QueryDosDeviceW(path.Substring(0,2),device,device.Capacity)==0)return null;
+                var mapped=new StringBuilder(32768);
+                uint size=K32GetMappedFileNameW(query,item.Address,mapped,(uint)mapped.Capacity);
+                Verify(query,target,scan);
+                if(size==0 || size>=mapped.Capacity)return null;
+                return MappedDosPath(path,device.ToString().Split('\0')[0],mapped.ToString());
+            }
+        }
+        // The native mapped name is authoritative; also reject a discordant
+        // snapshot spelling (e.g. the original module address has been reused).
+        internal static string MappedDosPath(string observed,string device,string mapped) {
+            if(String.IsNullOrEmpty(device)||String.IsNullOrEmpty(mapped)||
+                observed.Length<3||observed[1]!=':'||observed[2]!='\\')return null;
+            string prefix=device+"\\";
+            if(!mapped.StartsWith(prefix,StringComparison.OrdinalIgnoreCase))return null;
+            string actual=observed.Substring(0,2)+mapped.Substring(prefix.Length-1);
+            if(actual.Length>=259||actual.IndexOf('?')>=0||actual.Length!=observed.Length)return null;
+            for(int i=0;i<actual.Length;i++)
+                if(observed[i]!='?'&&Char.ToUpperInvariant(observed[i])!=Char.ToUpperInvariant(actual[i]))return null;
+            return actual;
+        }
         internal static LoadView Capture(Snapshot scan,RunningTarget target,string stage,CancellationToken cancel) {
             cancel.ThrowIfCancellationRequested();
             if(scan.Outline||target==null||target.Id==0||String.IsNullOrEmpty(target.Image))throw new InvalidOperationException(Gone);
@@ -165,6 +200,10 @@ namespace EnvScope
                             if(item.Process!=target.Id || String.IsNullOrEmpty(item.Path)||item.Path.Length>=259) {view.Warning=Partial;continue;}
                             string path=item.Path;
                             if(Util.Begins(path,@"\\?\"))path=path.Substring(4);
+                            if(path.IndexOf('?')>=0) {
+                                path=RecoverModulePath(target,scan,item,path);
+                                if(path==null) {view.Warning=Partial;continue;}
+                            }
                             if(Util.Equal.Equals(path,expectedImage))sawImage=true;
                             if(!Util.Ends(path,".dll")&&!Util.Ends(path,".pyd"))continue;
                             if(view.Files.Count>=4096) {view.Warning=Partial;break;}
@@ -172,7 +211,8 @@ namespace EnvScope
                             catch(InvalidDataException) {view.Warning=Partial;}
                             catch(ArgumentException) {view.Warning=Partial;}
                         } while(Module32Next(modules,ref item));
-                        if(Marshal.GetLastWin32Error()!=18||!sawImage)view.Warning=Partial;
+                        int endError=Marshal.GetLastWin32Error();
+                        if(endError!=18||!sawImage)view.Warning=Partial;
                         break;
                     }
                 }

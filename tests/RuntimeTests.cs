@@ -35,6 +35,11 @@ namespace EnvScope
         }
         static void LoadRules(Vault v) {
             Is(RuntimeReader.Failure(5).Message.Contains("当前权限无法读取此进程"),"denied status does not ask to elevate");
+            const string device=@"\Device\HarddiskVolume7";
+            Is(RuntimeReader.MappedDosPath(@"D:\????\stage.dll",device,device+@"\运行观察\Stage.dll")==@"D:\运行观察\Stage.dll","exact mapped Unicode name");
+            Is(RuntimeReader.MappedDosPath(@"D:\????\stage.dll",device,device+@"0\运行观察\Stage.dll")==null,"reject adjacent device prefix");
+            Is(RuntimeReader.MappedDosPath(@"D:\????\stage.dll",device,device+@"\运行观察\Other.dll")==null,"reject unrelated mapped module");
+            Is(RuntimeReader.MappedDosPath(@"D:\????\stage.dll",device,device+@"\????\Stage.dll")==null,"reject unresolved loss");
             var root=New("运行组件映射");
             Put(root,"good/lib.dll","first");Put(root,"alias/lib.dll","first");Put(root,"other/lib.dll","second");
             var scan=new Scanner(v.Home).Read(root,null,off,null);
